@@ -26,4 +26,4 @@ concurrency:
 
 jobs:
   review:
-    uses: DoubtfulTurnip/.github/.github/workflows/dependency-advisories.yml@787c89cbaf96a5867c5a02e2f333145384aedb5c
+    uses: DoubtfulTurnip/.github/.github/workflows/dependency-advisories.yml@b077b5fa1b811dfd34ac69fde92143c761977f95
