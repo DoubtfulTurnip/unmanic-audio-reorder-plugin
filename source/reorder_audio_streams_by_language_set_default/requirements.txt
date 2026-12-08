@@ -1,2 +1,2 @@
 pyarr==6.9.0
-pycountry==24.6.1
+pycountry==26.2.16
