@@ -8,7 +8,7 @@ A modified version of the original [reorder_audio_streams_by_language](https://g
 
 I maintain this fork primarily for my own use, with substantial help from AI. I share it in the hope it may be useful to others; feedback is welcome.
 
-**Contents:** [The Problem This Solves](#the-problem-this-solves) | [Key Difference](#key-difference) | [Features](#features) | [Installation](#installation) | [Configuration](#configuration) | [How It Works](#how-it-works) | [Technical Details](#technical-details) | [Example Scenarios](#example-scenarios) | [Requirements](#requirements) | [Troubleshooting](#troubleshooting) | [Credits & Acknowledgments](#credits--acknowledgments) | [License](#license) | [Support](#support)
+**Contents:** [The Problem This Solves](#the-problem-this-solves) | [Key Difference](#key-difference) | [Features](#features) | [Installation](#installation) | [Configuration](#configuration) | [How It Works](#how-it-works) | [Technical Details](#technical-details) | [Example Scenarios](#example-scenarios) | [Requirements](#requirements) | [Troubleshooting](#troubleshooting) | [Credits & Acknowledgments](#credits--acknowledgments) | [License](#license) | [Support](#support) | [Versioned releases](#versioned-releases)
 
 ## The Problem This Solves
 
@@ -166,3 +166,7 @@ For issues with this modified version:
 
 For general Unmanic support:
 - Visit the [Unmanic Discord](https://unmanic.app/discord)
+
+## Versioned releases
+
+The existing repository ZIP remains available for installation. Future [GitHub Releases](https://github.com/DoubtfulTurnip/unmanic-audio-reorder-plugin/releases) are published from a reviewed `vMAJOR.MINOR.PATCH` tag matching the plugin's metadata and packaged version. Each release includes a validated, licence-complete versioned ZIP and a SHA-256 checksum; the source archives remain available as well.

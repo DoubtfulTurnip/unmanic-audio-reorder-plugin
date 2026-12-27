@@ -1,0 +1,62 @@
+name: Publish plugin release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: unmanic-plugin-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.repository == 'DoubtfulTurnip/unmanic-audio-reorder-plugin' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify release source and archive
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          git merge-base --is-ancestor HEAD "refs/remotes/origin/$DEFAULT_BRANCH"
+          python - <<'PY'
+          import json, os, pathlib, stat, zipfile
+          root = pathlib.Path('source/reorder_audio_streams_by_language_set_default')
+          version = os.environ['GITHUB_REF_NAME'][1:]
+          assert json.loads((root / 'info.json').read_text())['version'] == version
+          with zipfile.ZipFile('reorder_audio_streams_by_language_set_default.zip') as z:
+              names = z.namelist()
+              assert len(names) == len(set(names)) and z.testzip() is None
+              for item in z.infolist():
+                  name = item.filename
+                  assert not name.startswith('/') and chr(92) not in name and ':' not in name
+                  assert '..' not in pathlib.PurePosixPath(name).parts and not stat.S_ISLNK(item.external_attr >> 16)
+              assert json.loads(z.read('info.json'))['version'] == version
+              for name in ('LICENSE', 'NOTICE', 'THIRD-PARTY-NOTICES.md'):
+                  assert z.read(name).decode('utf8').replace(chr(13)+chr(10), chr(10)) == (root / name).read_text(encoding='utf8')
+          PY
+      - name: Publish verified zip and checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          zip="unmanic-audio-reorder-plugin-$GITHUB_REF_NAME.zip"
+          cp reorder_audio_streams_by_language_set_default.zip "$zip"
+          sha256sum "$zip" > "$zip.sha256"
+          sha256sum -c "$zip.sha256"
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            exit 0
+          fi
+          gh release create "$GITHUB_REF_NAME" "$zip" "$zip.sha256" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
