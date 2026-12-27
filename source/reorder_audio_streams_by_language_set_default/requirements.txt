@@ -1,2 +1,2 @@
-pyarr==6.9.0
+pyarr==7.0.1
 pycountry==26.2.16
