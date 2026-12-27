@@ -56,7 +56,35 @@ jobs:
           cp reorder_audio_streams_by_language_set_default.zip "$zip"
           sha256sum "$zip" > "$zip.sha256"
           sha256sum -c "$zip.sha256"
-          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            exit 0
+          marker='<!-- unmanic-verified-artifact-release -->'
+          if ! gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes --notes "$marker" --draft
           fi
-          gh release create "$GITHUB_REF_NAME" "$zip" "$zip.sha256" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
+          assets="$(gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')"
+          check_dir="$(mktemp -d)"
+          trap 'rm -rf "$check_dir"' EXIT
+          verify_asset() {
+            gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --pattern "$1" --dir "$check_dir"
+            if ! cmp --silent "$1" "$check_dir/$1"; then
+              echo "Conflicting published asset: $1" >&2
+              exit 1
+            fi
+          }
+          # Verify every already-present asset before uploading anything missing.
+          for asset in "$zip" "$zip.sha256"; do
+            if grep -Fqx "$asset" <<< "$assets"; then
+              verify_asset "$asset"
+            fi
+          done
+          for asset in "$zip" "$zip.sha256"; do
+            if ! grep -Fqx "$asset" <<< "$assets"; then
+              gh release upload "$GITHUB_REF_NAME" "$asset" --repo "$GITHUB_REPOSITORY"
+              verify_asset "$asset"
+            fi
+          done
+          # Publish only drafts created by this workflow, not a maintainer's draft.
+          if [[ "$(gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" == true ]]; then
+            if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json body --jq .body | grep -Fqx -- "$marker"; then
+              gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false
+            fi
+          fi
