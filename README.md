@@ -1,8 +1,12 @@
-# Unmanic Plugin: Re-order Audio Streams by Language and Set Default
+# Unmanic Audio Reorder Plugin
 
-**Status:** ✅ **Working and Tested**
+[![Workflow status](https://github.com/DoubtfulTurnip/unmanic-audio-reorder-plugin/actions/workflows/code-scan.yml/badge.svg?branch=master)](https://github.com/DoubtfulTurnip/unmanic-audio-reorder-plugin/actions/workflows/code-scan.yml) [![License](https://img.shields.io/badge/license-GPL-3.0-blue)](LICENSE)
+
+**Plugin version:** 1.1.0 (see [plugin metadata](source/reorder_audio_streams_by_language_set_default/info.json)).
 
 A modified version of the original [reorder_audio_streams_by_language](https://github.com/Unmanic/plugin.reorder_audio_streams_by_language) plugin that fixes a critical limitation.
+
+**Contents:** [The Problem This Solves](#the-problem-this-solves) | [Key Difference](#key-difference) | [Features](#features) | [Installation](#installation) | [Configuration](#configuration) | [How It Works](#how-it-works) | [Technical Details](#technical-details) | [Example Scenarios](#example-scenarios) | [Requirements](#requirements) | [Troubleshooting](#troubleshooting) | [Credits & Acknowledgments](#credits--acknowledgments) | [License](#license) | [Support](#support)
 
 ## The Problem This Solves
 
@@ -34,7 +38,7 @@ The original plugin **skips files** where the desired language audio is already 
 ### Download & Install
 
 1. **Download the plugin:**
-   - **[Download reorder_audio_streams_by_language_set_default.zip](https://github.com/DoubtfulTurnip/unmanic-plugin-reorder-audio-set-default/raw/master/reorder_audio_streams_by_language_set_default.zip)**
+   - **[Download reorder_audio_streams_by_language_set_default.zip](https://github.com/DoubtfulTurnip/unmanic-audio-reorder-plugin/raw/master/reorder_audio_streams_by_language_set_default.zip)**
 
 2. **Install in Unmanic:**
    - Open Unmanic Web UI
@@ -52,6 +56,7 @@ The original plugin **skips files** where the desired language audio is already 
    - Click **Save**
 
 4. **Run a Library Scan:**
+   - Test the settings on a small backed-up sample before scanning your whole library.
    - Go to your Library
    - Click **Scan**
    - Files with the correct audio order but missing default flag will now be processed!
@@ -157,7 +162,7 @@ See [LICENSE](LICENSE) file for details.
 ## Support
 
 For issues with this modified version:
-- Open an issue on [GitHub](https://github.com/DoubtfulTurnip/unmanic-plugin-reorder-audio-set-default/issues)
+- Open an issue on [GitHub](https://github.com/DoubtfulTurnip/unmanic-audio-reorder-plugin/issues)
 
 For general Unmanic support:
 - Visit the [Unmanic Discord](https://unmanic.app/discord)
