@@ -6,6 +6,8 @@
 
 A modified version of the original [reorder_audio_streams_by_language](https://github.com/Unmanic/plugin.reorder_audio_streams_by_language) plugin that fixes a critical limitation.
 
+I maintain this fork primarily for my own use, with substantial help from AI. I share it in the hope it may be useful to others; feedback is welcome.
+
 **Contents:** [The Problem This Solves](#the-problem-this-solves) | [Key Difference](#key-difference) | [Features](#features) | [Installation](#installation) | [Configuration](#configuration) | [How It Works](#how-it-works) | [Technical Details](#technical-details) | [Example Scenarios](#example-scenarios) | [Requirements](#requirements) | [Troubleshooting](#troubleshooting) | [Credits & Acknowledgments](#credits--acknowledgments) | [License](#license) | [Support](#support)
 
 ## The Problem This Solves
@@ -155,9 +157,7 @@ Huge thanks to **Josh.5** for creating the original plugin and the entire Unmani
 
 ## License
 
-GNU General Public License v3.0
-
-See [LICENSE](LICENSE) file for details.
+GNU General Public License version 3. See the full upstream [GPL licence](LICENSE) and preserved [copyright notice](NOTICE). Original plugin by Josh.5 (Josh Sunnex), with modifications by DoubtfulTurnip. The source file headers retain their original terms; bundled third-party components keep their own licences. The downloadable ZIP includes the GPL text, original notice, and bundled library licence files. See [Third-party notices](THIRD-PARTY-NOTICES.md).
 
 ## Support
 
